@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuryati, desain visual dan komunikasi media</title>
+<meta name="description" content="Portofolio Nuryati, mahasiswa S1 Manajemen UNISA Yogyakarta: desain visual, komunikasi media, dan manajemen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dinding:#0b835e;   /* hijau dinding di foto */
+  --pinus:#06382b;     /* hijau tua */
+  --sage:#c3d3a4;      /* warna kemeja */
+  --mint:#e6f2e4;      /* latar terang */
+  --kabel:#071f18;     /* kabel telepon */
+  --ubin:#d98d76;      /* bunga ubin */
+  --judul:"Bagel Fat One",system-ui,sans-serif;
+  --isi:"Figtree",system-ui,sans-serif;
+  --tepi:clamp(20px,6vw,96px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.65 var(--isi);color:#fff;background:var(--dinding);overflow-x:clip}
+h1,h2{font-family:var(--judul);font-weight:400;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.5rem,6vw,4.75rem)}
+h3{font-size:1.375rem;line-height:1.3;font-weight:700}
+p{max-width:62ch}
+ul,ol{list-style:none;padding:0}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--sage);outline-offset:4px;border-radius:6px}
+
+/* Menu: gagang telepon duduk di atas bagian yang sedang dibuka */
+.menu{position:fixed;z-index:20;top:30px;left:50%;transform:translateX(-50%);background:var(--pinus);border-radius:99px;padding:5px}
+.menu ul{display:flex}
+.menu a{display:block;padding:8px 17px;border-radius:99px;text-decoration:none;font-weight:500;font-size:.9375rem;line-height:1.4;color:#fff}
+.menu a:hover{color:var(--sage)}
+.menu a[aria-current]{background:var(--sage);color:var(--pinus)}
+.gagang-menu{color:var(--ubin);position:absolute;top:-19px;left:0;width:46px;margin-left:-23px;transition:transform .5s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.gagang-menu svg{display:block;width:100%;animation:dering .9s .5s 2}
+@keyframes dering{0%,100%{rotate:0deg}15%,45%,75%{rotate:-11deg}30%,60%,90%{rotate:11deg}}
+
+/* Beranda */
+.beranda{position:relative;min-height:max(100svh,600px);overflow:hidden;display:flex;align-items:center;padding:110px var(--tepi) 60px}
+.beranda .potret{position:absolute;right:0;bottom:0;height:min(90%,62vw);aspect-ratio:1250/1205;
+  background:url(foto/nuryati.jpg) center/100% 100%;
+  -webkit-mask:linear-gradient(to right,transparent,#000 14%),linear-gradient(to bottom,transparent,#000 20%);
+  -webkit-mask-composite:source-in;
+  mask:linear-gradient(to right,transparent,#000 14%),linear-gradient(to bottom,transparent,#000 20%);mask-composite:intersect}
+.sapa{position:relative;z-index:1}
+.sapa h1 span{display:block;letter-spacing:.01em;line-height:1.1;font-size:clamp(1.5rem,2.8vw,2.5rem);margin-bottom:.35em}
+.sapa h1{font-size:clamp(4.75rem,12.2vw,12rem);line-height:.9;letter-spacing:-.02em}
+.sapa p{margin-top:clamp(1.8rem,3.4vw,3.2rem);max-width:34ch;font-size:clamp(1.0625rem,1.4vw,1.25rem);line-height:1.55}
+.tombol{display:inline-block;margin-top:1.8rem;background:#fff;color:var(--pinus);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:99px}
+.tombol:hover{background:var(--sage)}
+
+/* Tentang */
+.tentang{background:var(--pinus);padding:clamp(80px,11vw,150px) var(--tepi);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(36px,6vw,96px)}
+.tentang p+p{margin-top:1.1em}
+.tentang .utama{font-size:clamp(1.25rem,1.9vw,1.625rem);line-height:1.5}
+.fokus{margin-top:2.4rem;display:grid;gap:.9rem}
+.fokus li{padding-left:34px;position:relative}
+.fokus li svg{position:absolute;left:0;top:.28em;width:19px;fill:var(--ubin)}
+
+/* Pengalaman: digantung pada kabel telepon */
+.pengalaman{padding:clamp(80px,11vw,150px) var(--tepi)}
+.jalur{position:relative;margin-top:clamp(40px,6vw,80px);padding-left:clamp(64px,12vw,190px)}
+.kabel{position:absolute;left:0;top:0;width:60px;height:100%;overflow:visible}
+.kabel path{fill:none;stroke:var(--kabel);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gagang-kabel{color:var(--kabel);position:absolute;left:-9px;top:-8px;width:78px;pointer-events:none}
+.butir{padding-bottom:clamp(52px,7vw,92px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px clamp(24px,4vw,64px)}
+.butir:last-child{padding-bottom:70px}
+.butir .di{color:var(--sage);font-weight:500;margin-top:.3rem}
+.butir li+li{margin-top:.8em}
+.butir ul{max-width:60ch}
+
+/* Medali ubin yang membesar menuju karya */
+.pintu{height:230vh;position:relative}
+.pintu .panggung{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.pintu svg{grid-area:1/1;width:min(74vmin,620px);fill:var(--mint)}
+.pintu h2{grid-area:1/1;z-index:1;color:var(--dinding);font-size:clamp(4.5rem,15vmin,10rem)}
+
+/* Karya */
+.karya{background:var(--mint);color:var(--pinus);padding:20px var(--tepi) clamp(90px,11vw,150px)}
+.karya>p{font-size:clamp(1.125rem,1.6vw,1.375rem);margin:0 auto clamp(48px,7vw,96px);text-align:center;max-width:46ch}
+.galeri{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(48px,6vw,88px) clamp(20px,3vw,44px)}
+.galeri article:nth-child(1){grid-column:1/6}
+.galeri article:nth-child(2){grid-column:6/13;align-self:end}
+.galeri article:nth-child(3){grid-column:1/8}
+.galeri article:nth-child(4){grid-column:8/13;align-self:end}
+.galeri h3{margin-top:1.2rem}
+.galeri .untuk{font-weight:500;color:#08674a}
+.galeri article>p:last-child{margin-top:.5rem}
+.bingkai{position:relative;overflow:hidden;border-radius:10px;background:var(--sage);display:grid;place-items:center}
+.bingkai img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bingkai span{background:var(--mint);border-radius:99px;padding:6px 16px;font-size:.9375rem;font-weight:500;z-index:0}
+.r45{aspect-ratio:4/5}.r21{aspect-ratio:2/1}.r169{aspect-ratio:16/9}.r43{aspect-ratio:4/3}
+.r45{background:radial-gradient(circle at 50% 108%,var(--dinding) 46%,transparent 46.3%),var(--sage)}
+.r21{background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 5px),var(--mint) calc(25% - 5px) 25%),linear-gradient(90deg,var(--dinding) 25%,var(--sage) 25% 50%,var(--ubin) 50% 75%,var(--pinus) 75%)}
+.r169{background:linear-gradient(90deg,var(--pinus) 36%,var(--sage) 36%)}
+.r43{background:radial-gradient(circle at 50% 50%,var(--sage) 39%,var(--dinding) 39.4%)}
+
+/* Keahlian dan cara kerja */
+.keahlian{background:var(--dinding);padding:clamp(80px,11vw,150px) var(--tepi)}
+.kelompok{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(36px,4vw,60px) clamp(32px,7vw,110px)}
+.kelompok p{margin-top:.5rem}
+.cara{background:var(--pinus);padding:clamp(80px,11vw,150px) var(--tepi)}
+.cara ol{counter-reset:n;margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(4,1fr);gap:32px clamp(24px,3vw,48px)}
+.cara li{counter-increment:n}
+.cara li::before{content:counter(n);font:400 3.5rem/1 var(--judul);color:var(--sage);display:block;margin-bottom:.9rem}
+.cara p{margin-top:.5rem}
+
+/* Kontak, berdiri di atas lantai ubin */
+.kontak{padding:clamp(90px,12vw,170px) var(--tepi) 80px;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,96px);align-items:end}
+.kontak h2{font-size:clamp(3.25rem,9vw,8rem)}
+.kontak p{margin-top:2.4rem;max-width:44ch}
+.kontak dl{display:grid;grid-template-columns:auto 1fr;gap:14px 28px;font-size:1.125rem}
+.kontak dt{color:var(--sage)}
+.kontak dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.lantai{height:150px;background:var(--mint)}
+.lantai svg{display:block;width:100%;height:100%}
+
+@media(max-width:820px){
+  .menu{top:26px}
+  .menu a{padding:8px 9px;font-size:.8125rem}
+  .beranda{display:block;padding-top:112px;padding-bottom:0;min-height:0}
+  .beranda .potret{position:relative;height:auto;width:150vw;max-width:none;margin:-34px 0 0 calc(var(--tepi)*-1 - 4vw)}
+  .sapa h1{font-size:clamp(4.5rem,24vw,9rem)}
+  .tentang,.butir,.kelompok,.kontak{grid-template-columns:minmax(0,1fr)}
+  .cara ol{grid-template-columns:1fr 1fr}
+  .galeri article:nth-child(n){grid-column:1/-1}
+  .gagang-kabel{width:60px;left:-20px}
+  .kabel{left:-20px}
+  .jalur{padding-left:52px}
+}
+@media(max-width:480px){.cara ol{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .gagang-menu,.gagang-menu svg{transition:none;animation:none}
+  .pintu{height:100vh}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gagang" viewBox="0 0 92 34">
+    <path fill="currentColor" d="M14 6C32-1 60-1 78 6c8 3 13 10 12 19-.4 5-3 7-8 7H69c-4 0-6-2-6-6v-5c-10-3-24-3-34 0v5c0 4-2 6-6 6H10c-5 0-7.600-2-8-7C1 16 6 9 14 6Z"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round" d="M24 8c14-4 30-4 44 0"/>
+  </symbol>
+  <symbol id="bunga" viewBox="-50 -50 100 100">
+    <g id="kelopak"><path d="M0-4C-15-17-13-35 0-48 13-35 15-17 0-4Z"/><path transform="rotate(90)" d="M0-4C-15-17-13-35 0-48 13-35 15-17 0-4Z"/><path transform="rotate(180)" d="M0-4C-15-17-13-35 0-48 13-35 15-17 0-4Z"/><path transform="rotate(270)" d="M0-4C-15-17-13-35 0-48 13-35 15-17 0-4Z"/></g>
+  </symbol>
+</svg>
+
+<nav class="menu" aria-label="Menu utama">
+  <div class="gagang-menu" aria-hidden="true"><svg viewBox="0 0 92 34"><use href="#gagang"/></svg></div>
+  <ul>
+    <li><a href="#beranda" aria-current="true">Beranda</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#pengalaman">Pengalaman</a></li>
+    <li><a href="#karya">Karya</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</nav>
+
+<main>
+<section class="beranda" id="beranda">
+  <div class="sapa">
+    <h1><span>Halo, saya</span>Nuryati</h1>
+    <p>Menggabungkan strategi manajemen dengan komunikasi visual yang kreatif dan berdampak.</p>
+    <a class="tombol" href="#karya">Lihat karya</a>
+  </div>
+  <div class="potret" role="img" aria-label="Nuryati duduk di bangku beludru hijau sambil memegang gagang telepon, di depan dinding hijau"></div>
+</section>
+
+<section class="tentang" id="tentang">
+  <h2>Tentang saya</h2>
+  <div>
+    <p class="utama">Saya mahasiswa semester 7 S1 Manajemen di Universitas 'Aisyiyah (UNISA) Yogyakarta, dengan ketertarikan besar pada komunikasi visual, desain grafis berbasis Canva, dan pengelolaan media organisasi.</p>
+    <p>Selama kuliah saya aktif di organisasi tingkat jurusan, fakultas, hingga organisasi kader. Dari sana saya terbiasa bekerja terstruktur, memenuhi tenggat, dan menerjemahkan ide menjadi konten visual yang mudah dipahami.</p>
+    <ul class="fokus">
+      <li><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#kelopak"/></svg>Perancangan konten visual dan materi publikasi</li>
+      <li><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#kelopak"/></svg>Strategi komunikasi dan pengelolaan media sosial organisasi</li>
+      <li><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#kelopak"/></svg>Koordinasi tim, perencanaan program, dan manajemen waktu</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pengalaman" id="pengalaman">
+  <h2>Pengalaman dan pendidikan</h2>
+  <div class="jalur">
+    <svg class="kabel" aria-hidden="true"><path/></svg>
+    <svg class="gagang-kabel" viewBox="0 0 92 34" aria-hidden="true"><use href="#gagang"/></svg>
+
+    <article class="butir">
+      <div><h3>Ketua Bidang Media dan Komunikasi</h3><p class="di">IMM Rosyad Sholeh, UNISA Yogyakarta</p></div>
+      <ul>
+        <li>Memimpin divisi dalam merancang kalender konten, strategi publikasi, dan alur kerja tim media sosial.</li>
+        <li>Menjaga konsistensi identitas visual pada poster kajian, pamflet kegiatan, dan dokumentasi acara.</li>
+        <li>Mengoordinasikan penulisan informasi agar setiap pesan tersampaikan tepat waktu dan mudah dijangkau.</li>
+      </ul>
+    </article>
+    <article class="butir">
+      <div><h3>Anggota HIMA Manajemen (Humanis)</h3><p class="di">UNISA Yogyakarta</p></div>
+      <ul>
+        <li>Mendukung program kerja himpunan di bidang akademik dan pengembangan mahasiswa.</li>
+        <li>Membantu koordinasi lintas divisi dan penyebaran informasi kegiatan kepada mahasiswa Manajemen.</li>
+      </ul>
+    </article>
+    <article class="butir">
+      <div><h3>Anggota BEM FEISHUM</h3><p class="di">Fakultas Ekonomi, Ilmu Sosial, dan Humaniora, UNISA Yogyakarta</p></div>
+      <ul>
+        <li>Terlibat dalam kepanitiaan dan agenda fakultas bersama mahasiswa dari berbagai program studi.</li>
+        <li>Membangun komunikasi dengan pihak internal dan eksternal, serta mendukung operasional dan publikasi acara.</li>
+      </ul>
+    </article>
+    <article class="butir">
+      <div><h3>S1 Manajemen, semester 7</h3><p class="di">Universitas 'Aisyiyah (UNISA) Yogyakarta</p></div>
+      <ul>
+        <li>Bidang relevan: Manajemen Pemasaran, Perilaku Organisasi, Komunikasi Bisnis, Manajemen Sumber Daya Manusia, dan Perencanaan Strategis.</li>
+        <li>Minat karier: Social Media Specialist, Creative Content Designer, Communication Officer, Admin Media dan Branding, serta Staf Pemasaran atau Public Relations.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<div id="karya">
+  <div class="pintu"><div class="panggung">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle cx="-17" cy="-17" r="25"/><circle cx="17" cy="-17" r="25"/><circle cx="-17" cy="17" r="25"/><circle cx="17" cy="17" r="25"/></svg>
+    <h2>Karya</h2>
+  </div></div>
+  <section class="karya" aria-label="Daftar karya">
+    <p>Desain untuk organisasi, kuliah, dan proyek pribadi, semuanya dibuat dengan Canva.</p>
+    <!-- Gambar karya: simpan di folder foto dengan nama karya-1.jpg sampai karya-4.jpg. Gambar tampil otomatis. -->
+    <div class="galeri">
+      <article>
+        <div class="bingkai r45"><span>Poster segera hadir</span><img src="foto/karya-1.jpg" alt="Poster kegiatan IMM Rosyad Sholeh" onerror="this.remove()"></div>
+        <h3>Publikasi kegiatan organisasi</h3><p class="untuk">IMM Rosyad Sholeh</p>
+        <p>Poster acara, feed, dan story Instagram dengan hierarki visual yang jelas untuk mengajak lebih banyak mahasiswa ikut serta.</p>
+      </article>
+      <article>
+        <div class="bingkai r21"><span>Carousel segera hadir</span><img src="foto/karya-2.jpg" alt="Carousel Instagram edukasi" onerror="this.remove()"></div>
+        <h3>Carousel edukasi</h3><p class="untuk">Proyek pribadi dan organisasi</p>
+        <p>Topik manajemen, tips mahasiswa, dan informasi organisasi yang diringkas dalam 5 sampai 7 slide agar mudah dibagikan.</p>
+      </article>
+      <article>
+        <div class="bingkai r169"><span>Presentasi segera hadir</span><img src="foto/karya-3.jpg" alt="Slide presentasi akademik" onerror="this.remove()"></div>
+        <h3>Presentasi dan proposal program kerja</h3><p class="untuk">Kuliah Manajemen dan kegiatan fakultas</p>
+        <p>Slide yang rapi dan visual supaya materi lebih mudah dipahami audiens.</p>
+      </article>
+      <article>
+        <div class="bingkai r43"><span>Materi acara segera hadir</span><img src="foto/karya-4.jpg" alt="Sertifikat, twibbon, dan banner acara" onerror="this.remove()"></div>
+        <h3>Sertifikat, twibbon, dan banner</h3><p class="untuk">IMM Rosyad Sholeh, HIMA, dan BEM FEISHUM</p>
+        <p>Satu tema visual yang seragam dari sebelum hingga sesudah acara.</p>
+      </article>
+    </div>
+  </section>
+</div>
+
+<section class="keahlian">
+  <h2>Keahlian</h2>
+  <div class="kelompok">
+    <div><h3>Desain di Canva</h3><p>Poster, feed Instagram, carousel edukasi, story, banner, sertifikat, twibbon, dan slide presentasi.</p></div>
+    <div><h3>Media dan komunikasi</h3><p>Perencanaan konten, pengelolaan akun media sosial, penulisan caption dan copywriting dasar, serta konsistensi branding.</p></div>
+    <div><h3>Manajemen</h3><p>Kepemimpinan tim, manajemen waktu, kerja sama lintas divisi, komunikasi publik, dan pengambilan keputusan.</p></div>
+    <div><h3>Perangkat lain</h3><p>Microsoft Word, PowerPoint, dan Excel dasar. Google Docs, Slides, dan Drive.</p></div>
+  </div>
+</section>
+
+<section class="cara">
+  <h2>Cara saya bekerja</h2>
+  <ol>
+    <li><h3>Memahami brief</h3><p>Mengenali pesan utama, target audiens, dan format media.</p></li>
+    <li><h3>Mencari referensi</h3><p>Menentukan warna, tipografi, dan tata letak yang sesuai karakter acara.</p></li>
+    <li><h3>Mendesain</h3><p>Menyusun elemen visual di Canva dengan fokus pada keterbacaan.</p></li>
+    <li><h3>Merevisi</h3><p>Menyesuaikan masukan tim hingga siap dipublikasikan.</p></li>
+  </ol>
+</section>
+
+<section class="kontak" id="kontak">
+  <div>
+    <h2>Mari mengobrol</h2>
+    <p>Saya terbuka untuk magang, proyek desain lepas, serta kolaborasi media dan komunikasi.</p>
+  </div>
+  <dl id="daftar-kontak"></dl>
+</section>
+</main>
+<div class="lantai" aria-hidden="true"><svg><defs><pattern id="ubin" width="150" height="150" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#071f18" stroke-width="6"><circle cx="0" cy="0" r="52"/><circle cx="150" cy="0" r="52"/><circle cx="0" cy="150" r="52"/><circle cx="150" cy="150" r="52"/></g>
+  <use href="#kelopak" transform="translate(75 75) scale(.8)" fill="#d98d76"/><use href="#kelopak" transform="scale(.7)" fill="#0b835e"/><use href="#kelopak" transform="translate(150 0) scale(.7)" fill="#0b835e"/><use href="#kelopak" transform="translate(0 150) scale(.7)" fill="#0b835e"/><use href="#kelopak" transform="translate(150 150) scale(.7)" fill="#0b835e"/>
+</pattern></defs><rect width="100%" height="100%" fill="url(#ubin)"/></svg></div>
+
+<script>
+/* ===== ISI KONTAK DI SINI =====
+   Isi di antara tanda kutip. Yang kosong tampil sebagai "Segera diisi". */
+const KONTAK = {
+  email: "",      // contoh: "nama@gmail.com"
+  whatsapp: "",   // contoh: "081234567890"
+  linkedin: "",   // contoh: "nama-pengguna"
+  instagram: ""   // contoh: "nama.pengguna" (tanpa @)
+};
+
+const baris = [
+  ["Email", KONTAK.email, v => "mailto:" + v],
+  ["WhatsApp", KONTAK.whatsapp, v => "https://wa.me/" + v.replace(/\D/g, "").replace(/^0/, "62")],
+  ["LinkedIn", KONTAK.linkedin, v => "https://www.linkedin.com/in/" + v],
+  ["Instagram", KONTAK.instagram, v => "https://www.instagram.com/" + v],
+  ["Domisili", "Yogyakarta, Indonesia"]
+];
+const dl = document.getElementById("daftar-kontak");
+for (const [nama, nilai, tautan] of baris) {
+  const dt = document.createElement("dt"), dd = document.createElement("dd");
+  dt.textContent = nama;
+  if (nilai && tautan) {
+    const a = document.createElement("a");
+    a.href = tautan(nilai); a.textContent = nilai; dd.append(a);
+  } else dd.textContent = nilai || "Segera diisi";
+  dl.append(dt, dd);
+}
+
+const $ = s => document.querySelector(s);
+const tenang = matchMedia("(prefers-reduced-motion: reduce)");
+const jalur = $(".jalur"), kabel = $(".kabel path"), gagang = $(".gagang-kabel");
+const pintu = $(".pintu"), medali = $(".pintu svg");
+const tautan = [...document.querySelectorAll(".menu a")];
+const bagian = tautan.map(a => $(a.hash));
+let panjang = 0, tinggi = 0, aktif = -1;
+
+/* Gambar kabel spiral setinggi daftar pengalaman */
+function buatKabel() {
+  tinggi = jalur.offsetHeight - 34;
+  let d = "M30 0";
+  for (let t = 0; ; t += .35) {
+    const y = t * 2.1 + 7 * (1 - Math.cos(t));
+    if (t * 2.1 > tinggi - 14) break;
+    d += `L${(30 + 13 * Math.sin(t)).toFixed(1)} ${y.toFixed(1)}`;
+  }
+  kabel.setAttribute("d", d);
+  panjang = kabel.getTotalLength();
+  kabel.style.strokeDasharray = panjang;
+}
+const batas = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+
+function perbarui() {
+  const vh = innerHeight;
+  const k = tenang.matches ? 1 : batas((vh * .62 - jalur.getBoundingClientRect().top) / tinggi);
+  kabel.style.strokeDashoffset = panjang * (1 - k);
+  gagang.style.transform = `translateY(${k * tinggi}px)`;
+
+  const r = pintu.getBoundingClientRect();
+  const p = tenang.matches ? 1 : batas(-r.top / Math.max(1, r.height - vh));
+  medali.style.transform = `scale(${1 + Math.pow(p, 2.2) * 9})`;
+
+  let i = 0;
+  bagian.forEach((b, n) => { if (b.getBoundingClientRect().top < vh * .45) i = n; });
+  if (scrollY + vh > document.documentElement.scrollHeight - 4) i = bagian.length - 1;
+  if (i !== aktif) { aktif = i; tandai(); }
+}
+function tandai() {
+  tautan.forEach((a, n) => n === aktif ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  const a = tautan[aktif], m = $(".menu").getBoundingClientRect(), q = a.getBoundingClientRect();
+  $(".gagang-menu").style.transform = `translateX(${q.left - m.left + q.width / 2}px)`;
+}
+let antre = false;
+addEventListener("scroll", () => { if (!antre) { antre = true; requestAnimationFrame(() => { antre = false; perbarui(); }); } }, { passive: true });
+function ulang() { buatKabel(); perbarui(); tandai(); }
+addEventListener("resize", ulang);
+document.fonts.ready.then(ulang);
+ulang();
+</script>
+</body>
+</html>
