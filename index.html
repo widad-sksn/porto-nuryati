@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuryati, desain visual dan komunikasi media</title>
 <meta name="description" content="Portofolio Nuryati, mahasiswa S1 Manajemen UNISA Yogyakarta: desain visual, komunikasi media, dan manajemen.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b835e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
@@ -80,11 +84,15 @@ section{position:relative}
 .butir li+li{margin-top:.8em}
 .butir ul{max-width:60ch}
 
-/* Medali ubin yang membesar menuju karya */
-.pintu{height:230vh;position:relative}
-.pintu .panggung{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
-.pintu svg{grid-area:1/1;width:min(74vmin,620px);fill:var(--mint)}
-.pintu h2{grid-area:1/1;z-index:1;color:var(--dinding);font-size:clamp(4.5rem,15vmin,10rem)}
+/* Bunga ubin yang mekar menuju karya */
+.pintu{height:190vh;position:relative}
+.panggung{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.panggung>*{grid-area:1/1}
+.lapis{width:min(58vmin,520px)}
+.serpihan{position:absolute;inset:0}
+.serpih{position:absolute;left:50%;top:50%;width:calc(var(--w)*var(--k,1));translate:-50% -50%;overflow:visible;filter:drop-shadow(0 10px 14px rgb(6 56 43/.28))}
+.pintu h2{color:var(--dinding);font-size:clamp(3.25rem,13.5vmin,8.5rem);white-space:nowrap}
+.pintu h2 span{display:inline-block}
 
 /* Karya */
 .karya{background:var(--mint);color:var(--pinus);padding:20px var(--tepi) clamp(90px,11vw,150px)}
@@ -170,8 +178,9 @@ section{position:relative}
   .butir>div,.butir>ul{padding-top:3px}
   .kelompok{gap:26px}
   .kelompok>div{grid-template-columns:48px 1fr;gap:0 14px}
-  .pintu{height:190vh}
-  .pintu h2{font-size:3.25rem}
+  .pintu{height:180vh}
+  .serpih{--k:.52}
+  .lapis{width:62vw}
   .karya{padding-bottom:64px}
   .karya>p{font-size:1rem;margin-bottom:36px}
   .galeri{row-gap:40px}
@@ -313,8 +322,20 @@ section{position:relative}
 
 <div id="karya">
   <div class="pintu"><div class="panggung">
-    <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle cx="-17" cy="-17" r="25"/><circle cx="17" cy="-17" r="25"/><circle cx="-17" cy="17" r="25"/><circle cx="17" cy="17" r="25"/></svg>
-    <h2>Karya</h2>
+    <svg class="lapis" viewBox="-50 -50 100 100" fill="#0a7553" aria-hidden="true"><circle cx="-17" cy="-17" r="25"/><circle cx="17" cy="-17" r="25"/><circle cx="-17" cy="17" r="25"/><circle cx="17" cy="17" r="25"/></svg>
+    <svg class="lapis" viewBox="-50 -50 100 100" fill="#06382b" aria-hidden="true"><circle cx="-17" cy="-17" r="25"/><circle cx="17" cy="-17" r="25"/><circle cx="-17" cy="17" r="25"/><circle cx="17" cy="17" r="25"/></svg>
+    <svg class="lapis" viewBox="-50 -50 100 100" fill="#d98d76" aria-hidden="true"><circle cx="-17" cy="-17" r="25"/><circle cx="17" cy="-17" r="25"/><circle cx="-17" cy="17" r="25"/><circle cx="17" cy="17" r="25"/></svg>
+    <svg class="lapis" viewBox="-50 -50 100 100" fill="#c3d3a4" aria-hidden="true"><circle cx="-17" cy="-17" r="25"/><circle cx="17" cy="-17" r="25"/><circle cx="-17" cy="17" r="25"/><circle cx="17" cy="17" r="25"/></svg>
+    <svg class="lapis" viewBox="-50 -50 100 100" fill="#e6f2e4" aria-hidden="true"><circle cx="-17" cy="-17" r="25"/><circle cx="17" cy="-17" r="25"/><circle cx="-17" cy="17" r="25"/><circle cx="17" cy="17" r="25"/></svg>
+    <div class="serpihan" aria-hidden="true">
+      <svg class="serpih" data-p="-0.8 -0.5 -13" viewBox="0 0 150 200" style="--w:150px"><rect width="150" height="200" rx="12" fill="#fff"/><path d="M12 0H138a12 12 0 0 1 12 12V116H0V12A12 12 0 0 1 12 0Z" fill="#d98d76"/><svg x="38" y="20" width="76" height="76" viewBox="0 0 256 256" fill="#06382b"><use href="#i-megaphone"/></svg><rect x="16" y="132" width="112" height="12" rx="6.0" fill="#06382b"/><rect x="16" y="154" width="86" height="8" rx="4.0" fill="#c3d3a4"/><rect x="16" y="170" width="98" height="8" rx="4.0" fill="#c3d3a4"/></svg>
+      <svg class="serpih" data-p="0.82 -0.46 11" viewBox="0 0 160 160" style="--w:160px"><rect width="160" height="160" rx="14" fill="#c3d3a4"/><svg x="44" y="18" width="72" height="72" viewBox="0 0 256 256" fill="#06382b"><use href="#i-lightbulb"/></svg><rect x="26" y="102" width="108" height="11" rx="5.5" fill="#06382b"/><rect x="38" y="122" width="84" height="8" rx="4.0" fill="#e6f2e4"/><rect x="48" y="138" width="64" height="8" rx="4.0" fill="#e6f2e4"/></svg>
+      <svg class="serpih" data-p="-0.84 0.52 9" viewBox="0 0 210 140" style="--w:210px"><rect width="210" height="140" rx="10" fill="#fff"/><rect x="10" y="10" width="190" height="120" rx="5" fill="none" stroke="#0b835e" stroke-width="4"/><rect x="55" y="30" width="100" height="12" rx="6.0" fill="#06382b"/><rect x="40" y="54" width="130" height="8" rx="4.0" fill="#c3d3a4"/><rect x="56" y="70" width="98" height="8" rx="4.0" fill="#c3d3a4"/><rect x="28" y="106" width="56" height="4" rx="2.0" fill="#06382b"/><path fill="#06382b" d="M157 100l-7 32 15-8 15 8-7-32Z"/><circle cx="165" cy="96" r="17" fill="#d98d76"/><use href="#kelopak" transform="translate(165 96) scale(.24)" fill="#fff"/></svg>
+      <svg class="serpih" data-p="0.8 0.54 -9" viewBox="0 0 210 136" style="--w:210px"><rect width="210" height="136" rx="10" fill="#06382b"/><rect x="20" y="20" width="92" height="11" rx="5.5" fill="#e6f2e4"/><rect x="22" y="90" width="18" height="26" rx="4" fill="#c3d3a4"/><rect x="49" y="72" width="18" height="44" rx="4" fill="#0b835e"/><rect x="76" y="82" width="18" height="34" rx="4" fill="#c3d3a4"/><rect x="103" y="52" width="18" height="64" rx="4" fill="#d98d76"/><circle cx="164" cy="78" r="30" fill="#c3d3a4"/><path d="M164 78V48A30 30 0 0 1 190 93Z" fill="#d98d76"/></svg>
+      <svg class="serpih kecil" data-p="-0.4 0.9 -14" viewBox="0 0 84 84" style="--w:84px"><circle cx="42" cy="42" r="42" fill="#d98d76"/><svg x="19" y="19" width="46" height="46" viewBox="0 0 256 256" fill="#06382b"><use href="#i-pen-nib"/></svg></svg>
+      <svg class="serpih kecil" data-p="0.42 -0.84 14" viewBox="0 0 84 84" style="--w:84px"><circle cx="42" cy="42" r="42" fill="#fff"/><svg x="19" y="19" width="46" height="46" viewBox="0 0 256 256" fill="#0b835e"><use href="#i-palette"/></svg></svg>
+    </div>
+    <h2 aria-label="Karya"><span aria-hidden="true">K</span><span aria-hidden="true">a</span><span aria-hidden="true">r</span><span aria-hidden="true">y</span><span aria-hidden="true">a</span></h2>
   </div></div>
   <section class="karya" aria-label="Daftar karya">
     <p>Desain untuk organisasi, kuliah, dan proyek pribadi, semuanya dibuat dengan Canva.</p>
@@ -405,7 +426,8 @@ for (const [ikon, nama, nilai, tautan] of baris) {
 
 const $ = s => document.querySelector(s);
 const tenang = matchMedia("(prefers-reduced-motion: reduce)");
-const pintu = $(".pintu"), medali = $(".pintu svg");
+const pintu = $(".pintu"), lapis = [...document.querySelectorAll(".lapis")], huruf = [...document.querySelectorAll(".pintu h2 span")];
+const serpih = [...document.querySelectorAll(".serpih")].map(el => [el, ...el.dataset.p.split(" ").map(Number)]);
 const tautan = [...document.querySelectorAll(".menu a")];
 const bagian = tautan.map(a => $(a.hash));
 let aktif = -1;
@@ -415,8 +437,24 @@ const batas = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 function perbarui() {
   const vh = innerHeight;
   const r = pintu.getBoundingClientRect();
-  const p = tenang.matches ? 1 : batas(-r.top / Math.max(1, r.height - vh));
-  medali.style.transform = `scale(${1 + Math.pow(p, 2.2) * 9})`;
+  /* q: bunga mekar saat bagian ini masuk layar. p: kelopak membesar sampai menutup layar. */
+  const q = tenang.matches ? 1 : batas((vh - r.top) / vh * 1.25 - .25);
+  const p = tenang.matches ? 0 : batas(-r.top / Math.max(1, r.height - vh));
+  const mekar = 1 - Math.pow(1 - q, 3);
+  lapis.forEach((el, n) => {
+    const luar = lapis.length - 1 - n;                       // 0 = kelopak paling depan
+    const dasar = (1 + luar * .17) * (.35 + .65 * mekar);
+    const buka = 1 + Math.pow(batas(p * 1.08 + luar * .05), 2) * 7;
+    const putar = (1 - mekar) * -120 + luar * 22.5 * mekar + p * (luar % 2 ? -70 : 70);
+    el.style.transform = `rotate(${putar}deg) scale(${dasar * buka})`;
+  });
+  const rx = Math.min(innerWidth * .45, 640), ry = vh * .4, jauh = mekar * (1 + Math.pow(p, 1.6) * 3);
+  for (const [el, x, y, rot] of serpih)
+    el.style.transform = `translate(${x * rx * jauh}px, ${y * ry * jauh}px) rotate(${rot * (1 + p * 5) + (1 - mekar) * 90}deg) scale(${mekar})`;
+  huruf.forEach((el, n) => {
+    const t = batas(q * 1.9 - .5 - n * .1), e = 1 - Math.pow(1 - t, 3);
+    el.style.transform = `translateY(${(1 - e) * 70}%) rotate(${(1 - e) * (n % 2 ? 24 : -24)}deg) scale(${e})`;
+  });
 
   let i = 0;
   bagian.forEach((b, n) => { if (b.getBoundingClientRect().top < vh * .45) i = n; });

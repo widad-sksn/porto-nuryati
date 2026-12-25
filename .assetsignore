@@ -1,4 +1,7 @@
-# Hanya index.html dan folder foto yang diunggah ke Cloudflare
+# Hanya halaman, favicon, dan folder foto yang diunggah ke Cloudflare
 /*
 !/index.html
 !/foto
+!/favicon.ico
+!/favicon.svg
+!/apple-touch-icon.png
