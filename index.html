@@ -44,7 +44,9 @@ section{position:relative}
 .daun{position:absolute;z-index:-1;pointer-events:none;width:var(--l,460px);aspect-ratio:620/640;overflow:visible;color:var(--w,#0a7553)}
 .tentang,.cara{--w:#0a4838}
 /* Menu */
-.menu{position:fixed;z-index:20;top:20px;left:50%;transform:translateX(-50%);background:var(--pinus);border-radius:99px;padding:5px}
+.menu{position:fixed;z-index:20;top:20px;left:50%;transform:translateX(-50%);background:var(--pinus);border-radius:99px;padding:5px;display:flex;align-items:center}
+.bahasa{font:700 .875rem/1.4 var(--isi);color:var(--sage);background:none;border:2px solid var(--sage);border-radius:99px;padding:5px 11px;margin:0 6px 0 8px;cursor:pointer}
+.bahasa:hover{background:var(--sage);color:var(--pinus)}
 .menu ul{display:flex}
 .menu a{display:flex;align-items:center;gap:8px;padding:8px 17px;border-radius:99px;text-decoration:none;font-weight:500;font-size:.9375rem;line-height:1.4;color:#fff}
 .menu a:hover{color:var(--sage)}
@@ -161,7 +163,8 @@ footer p{position:relative;background:var(--pinus);max-width:none;text-align:cen
   body{font-size:.9rem;line-height:1.6}
   h2{font-size:1.75rem}
   h3{font-size:1.0625rem}
-  .menu a{padding:7px 11px;font-size:.8125rem}
+  .menu a{padding:7px 10px;font-size:.8125rem}
+  .bahasa{font-size:.75rem;padding:3px 8px;margin:0 4px 0 4px}
   .beranda{padding-top:92px}
   .beranda .potret{width:122vw;margin:-24px 0 0 calc(var(--tepi)*-1 + 2vw)}
   .sapa h1{font-size:18vw}
@@ -194,6 +197,7 @@ footer p{position:relative;background:var(--pinus);max-width:none;text-align:cen
   .kontak p{margin-top:1.2rem}
   .kontak dl{font-size:.9375rem;gap:10px 20px}
 }
+@media(max-width:374px){.menu a{padding:7px}.bahasa{padding:3px 6px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .pintu{height:100vh}
@@ -241,14 +245,15 @@ footer p{position:relative;background:var(--pinus);max-width:none;text-align:cen
   </symbol>
 </svg>
 
-<nav class="menu" aria-label="Menu utama">
+<nav class="menu" aria-label="Menu utama" data-en-label="Main menu">
   <ul>
-    <li><a href="#beranda" aria-current="true"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-house"/></svg><span>Beranda</span></a></li>
-    <li><a href="#tentang"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-user-circle"/></svg><span>Tentang</span></a></li>
-    <li><a href="#pengalaman"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Pengalaman</span></a></li>
-    <li><a href="#karya"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-images-square"/></svg><span>Karya</span></a></li>
-    <li><a href="#kontak"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-chat-circle-dots"/></svg><span>Kontak</span></a></li>
+    <li><a href="#beranda" aria-current="true"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-house"/></svg><span data-en="Home">Beranda</span></a></li>
+    <li><a href="#tentang"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-user-circle"/></svg><span data-en="About">Tentang</span></a></li>
+    <li><a href="#pengalaman"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-en="Experience">Pengalaman</span></a></li>
+    <li><a href="#karya"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-images-square"/></svg><span data-en="Works">Karya</span></a></li>
+    <li><a href="#kontak"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-chat-circle-dots"/></svg><span data-en="Contact">Kontak</span></a></li>
   </ul>
+  <button class="bahasa" type="button" lang="en" aria-label="Switch to English">EN</button>
 </nav>
 
 <main>
@@ -258,23 +263,23 @@ footer p{position:relative;background:var(--pinus);max-width:none;text-align:cen
   <svg class="daun" style="--w:var(--pinus);right:-190px;top:-290px;rotate:208deg" aria-hidden="true"><use href="#daun"/></svg>
   <svg class="daun" style="--w:#085a42;right:60px;top:-370px;rotate:186deg" aria-hidden="true"><use href="#daun"/></svg>
   <div class="sapa">
-    <h1><span>Halo, saya</span>Nuryati</h1>
-    <p>Menggabungkan strategi manajemen dengan komunikasi visual yang kreatif dan berdampak.</p>
-    <a class="tombol" href="#karya"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-images-square"/></svg>Lihat karya</a>
+    <h1><span data-en="Hi, I'm">Halo, saya</span>Nuryati</h1>
+    <p data-en="Combining management strategy with creative visual communication that makes an impact.">Menggabungkan strategi manajemen dengan komunikasi visual yang kreatif dan berdampak.</p>
+    <a class="tombol" href="#karya"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-images-square"/></svg><span data-en="See my work">Lihat karya</span></a>
   </div>
-  <div class="potret" role="img" aria-label="Nuryati duduk di bangku beludru hijau sambil memegang gagang telepon, di depan dinding hijau"></div>
+  <div class="potret" role="img" aria-label="Nuryati duduk di bangku beludru hijau sambil memegang gagang telepon, di depan dinding hijau" data-en-label="Nuryati sitting on a green velvet bench holding a telephone handset, in front of a green wall"></div>
 </section>
 
 <section class="tentang berdaun" id="tentang">
   <svg class="daun" style="--l:560px;left:-120px;bottom:-240px;rotate:8deg" aria-hidden="true"><use href="#daun"/></svg>
-  <h2>Tentang saya</h2>
+  <h2 data-en="About me">Tentang saya</h2>
   <div>
-    <p class="utama">Saya mahasiswa semester 7 S1 Manajemen di Universitas 'Aisyiyah (UNISA) Yogyakarta, dengan ketertarikan besar pada komunikasi visual, desain grafis berbasis Canva, dan pengelolaan media organisasi.</p>
-    <p>Selama kuliah saya aktif di organisasi tingkat jurusan, fakultas, hingga organisasi kader. Dari sana saya terbiasa bekerja terstruktur, memenuhi tenggat, dan menerjemahkan ide menjadi konten visual yang mudah dipahami.</p>
+    <p class="utama" data-en="I'm a seventh-semester Management undergraduate at Universitas 'Aisyiyah (UNISA) Yogyakarta, with a strong interest in visual communication, graphic design in Canva, and managing media for organizations.">Saya mahasiswa semester 7 S1 Manajemen di Universitas 'Aisyiyah (UNISA) Yogyakarta, dengan ketertarikan besar pada komunikasi visual, desain grafis berbasis Canva, dan pengelolaan media organisasi.</p>
+    <p data-en="At university I've been active in student organizations at department and faculty level, as well as in a cadre organization. They taught me to work in a structured way, meet deadlines, and turn ideas into visual content that is easy to understand.">Selama kuliah saya aktif di organisasi tingkat jurusan, fakultas, hingga organisasi kader. Dari sana saya terbiasa bekerja terstruktur, memenuhi tenggat, dan menerjemahkan ide menjadi konten visual yang mudah dipahami.</p>
     <ul class="fokus">
-      <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-paint-brush-broad"/></svg>Perancangan konten visual dan materi publikasi</li>
-      <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-megaphone"/></svg>Strategi komunikasi dan pengelolaan media sosial organisasi</li>
-      <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-calendar-check"/></svg>Koordinasi tim, perencanaan program, dan manajemen waktu</li>
+      <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-paint-brush-broad"/></svg><span data-en="Designing visual content and publication materials">Perancangan konten visual dan materi publikasi</span></li>
+      <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-megaphone"/></svg><span data-en="Communication strategy and social media management for organizations">Strategi komunikasi dan pengelolaan media sosial organisasi</span></li>
+      <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-calendar-check"/></svg><span data-en="Team coordination, program planning, and time management">Koordinasi tim, perencanaan program, dan manajemen waktu</span></li>
     </ul>
   </div>
 </section>
@@ -282,39 +287,39 @@ footer p{position:relative;background:var(--pinus);max-width:none;text-align:cen
 <section class="pengalaman berdaun" id="pengalaman">
   <svg class="daun" style="--l:560px;right:-260px;top:-120px;rotate:-70deg" aria-hidden="true"><use href="#daun"/></svg>
   <svg class="daun" style="--l:600px;right:-280px;bottom:-60px;rotate:-40deg" aria-hidden="true"><use href="#daun"/></svg>
-  <h2>Pengalaman dan pendidikan</h2>
+  <h2 data-en="Experience and education">Pengalaman dan pendidikan</h2>
   <div class="jalur">
     <article class="butir">
       <span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-megaphone"/></svg></span>
-      <div><h3>Ketua Bidang Media dan Komunikasi</h3><p class="di">IMM Rosyad Sholeh, UNISA Yogyakarta</p></div>
+      <div><h3 data-en="Head of Media and Communication">Ketua Bidang Media dan Komunikasi</h3><p class="di">IMM Rosyad Sholeh, UNISA Yogyakarta</p></div>
       <ul>
-        <li>Memimpin divisi dalam merancang kalender konten, strategi publikasi, dan alur kerja tim media sosial.</li>
-        <li>Menjaga konsistensi identitas visual pada poster kajian, pamflet kegiatan, dan dokumentasi acara.</li>
-        <li>Mengoordinasikan penulisan informasi agar setiap pesan tersampaikan tepat waktu dan mudah dijangkau.</li>
+        <li data-en="Lead the division in planning the content calendar, publication strategy, and social media team workflow.">Memimpin divisi dalam merancang kalender konten, strategi publikasi, dan alur kerja tim media sosial.</li>
+        <li data-en="Keep the visual identity consistent across study-session posters, activity flyers, and event documentation.">Menjaga konsistensi identitas visual pada poster kajian, pamflet kegiatan, dan dokumentasi acara.</li>
+        <li data-en="Coordinate copywriting so every message goes out on time and is easy for the audience to reach.">Mengoordinasikan penulisan informasi agar setiap pesan tersampaikan tepat waktu dan mudah dijangkau.</li>
       </ul>
     </article>
     <article class="butir">
       <span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-users-three"/></svg></span>
-      <div><h3>Anggota HIMA Manajemen (Humanis)</h3><p class="di">UNISA Yogyakarta</p></div>
+      <div><h3 data-en="Member, Management Student Association (HIMA Humanis)">Anggota HIMA Manajemen (Humanis)</h3><p class="di">UNISA Yogyakarta</p></div>
       <ul>
-        <li>Mendukung program kerja himpunan di bidang akademik dan pengembangan mahasiswa.</li>
-        <li>Membantu koordinasi lintas divisi dan penyebaran informasi kegiatan kepada mahasiswa Manajemen.</li>
+        <li data-en="Support the association's academic and student development programs.">Mendukung program kerja himpunan di bidang akademik dan pengembangan mahasiswa.</li>
+        <li data-en="Help coordinate across divisions and share activity information with Management students.">Membantu koordinasi lintas divisi dan penyebaran informasi kegiatan kepada mahasiswa Manajemen.</li>
       </ul>
     </article>
     <article class="butir">
       <span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-buildings"/></svg></span>
-      <div><h3>Anggota BEM FEISHUM</h3><p class="di">Fakultas Ekonomi, Ilmu Sosial, dan Humaniora, UNISA Yogyakarta</p></div>
+      <div><h3 data-en="Member, Faculty Student Executive Board (BEM FEISHUM)">Anggota BEM FEISHUM</h3><p class="di" data-en="Faculty of Economics, Social Sciences, and Humanities, UNISA Yogyakarta">Fakultas Ekonomi, Ilmu Sosial, dan Humaniora, UNISA Yogyakarta</p></div>
       <ul>
-        <li>Terlibat dalam kepanitiaan dan agenda fakultas bersama mahasiswa dari berbagai program studi.</li>
-        <li>Membangun komunikasi dengan pihak internal dan eksternal, serta mendukung operasional dan publikasi acara.</li>
+        <li data-en="Take part in faculty committees and events with students from different study programs.">Terlibat dalam kepanitiaan dan agenda fakultas bersama mahasiswa dari berbagai program studi.</li>
+        <li data-en="Build communication with internal and external parties, and support event operations and publicity.">Membangun komunikasi dengan pihak internal dan eksternal, serta mendukung operasional dan publikasi acara.</li>
       </ul>
     </article>
     <article class="butir">
       <span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span>
-      <div><h3>S1 Manajemen, semester 7</h3><p class="di">Universitas 'Aisyiyah (UNISA) Yogyakarta</p></div>
+      <div><h3 data-en="Bachelor's degree in Management, 7th semester">S1 Manajemen, semester 7</h3><p class="di">Universitas 'Aisyiyah (UNISA) Yogyakarta</p></div>
       <ul>
-        <li>Bidang relevan: Manajemen Pemasaran, Perilaku Organisasi, Komunikasi Bisnis, Manajemen Sumber Daya Manusia, dan Perencanaan Strategis.</li>
-        <li>Minat karier: Social Media Specialist, Creative Content Designer, Communication Officer, Admin Media dan Branding, serta Staf Pemasaran atau Public Relations.</li>
+        <li data-en="Relevant subjects: Marketing Management, Organizational Behavior, Business Communication, Human Resource Management, and Strategic Planning.">Bidang relevan: Manajemen Pemasaran, Perilaku Organisasi, Komunikasi Bisnis, Manajemen Sumber Daya Manusia, dan Perencanaan Strategis.</li>
+        <li data-en="Career interests: Social Media Specialist, Creative Content Designer, Communication Officer, Media and Branding Admin, and Marketing or Public Relations Staff.">Minat karier: Social Media Specialist, Creative Content Designer, Communication Officer, Admin Media dan Branding, serta Staf Pemasaran atau Public Relations.</li>
       </ul>
     </article>
   </div>
@@ -335,31 +340,31 @@ footer p{position:relative;background:var(--pinus);max-width:none;text-align:cen
       <svg class="serpih kecil" data-p="-0.4 0.9 -14" viewBox="0 0 84 84" style="--w:84px"><circle cx="42" cy="42" r="42" fill="#d98d76"/><svg x="19" y="19" width="46" height="46" viewBox="0 0 256 256" fill="#06382b"><use href="#i-pen-nib"/></svg></svg>
       <svg class="serpih kecil" data-p="0.42 -0.84 14" viewBox="0 0 84 84" style="--w:84px"><circle cx="42" cy="42" r="42" fill="#fff"/><svg x="19" y="19" width="46" height="46" viewBox="0 0 256 256" fill="#0b835e"><use href="#i-palette"/></svg></svg>
     </div>
-    <h2 aria-label="Karya"><span aria-hidden="true">K</span><span aria-hidden="true">a</span><span aria-hidden="true">r</span><span aria-hidden="true">y</span><span aria-hidden="true">a</span></h2>
+    <h2 aria-label="Karya" data-en-label="Works"><span aria-hidden="true">K</span><span aria-hidden="true">a</span><span aria-hidden="true">r</span><span aria-hidden="true">y</span><span aria-hidden="true">a</span></h2>
   </div></div>
-  <section class="karya" aria-label="Daftar karya">
-    <p>Desain untuk organisasi, kuliah, dan proyek pribadi, semuanya dibuat dengan Canva.</p>
+  <section class="karya" aria-label="Daftar karya" data-en-label="List of works">
+    <p data-en="Designs for organizations, coursework, and personal projects, all made in Canva.">Desain untuk organisasi, kuliah, dan proyek pribadi, semuanya dibuat dengan Canva.</p>
     <!-- Gambar karya: simpan di folder foto dengan nama karya-1.jpg sampai karya-4.jpg. Gambar asli otomatis menggantikan ilustrasi kartun. -->
     <div class="galeri">
       <article>
-        <div class="bingkai r45"><svg class="kartun" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="#c3d3a4"/><circle cx="215" cy="215" r="180" fill="#d3e0ba"/><use href="#kelopak" transform="translate(52 70) rotate(20) scale(0.5)" fill="#0b835e"/><use href="#kelopak" transform="translate(362 410) rotate(10) scale(0.55)" fill="#0b835e"/><use href="#kelopak" transform="translate(48 235) rotate(40) scale(0.3)" fill="#d98d76"/><g transform="rotate(5 245 180)"><rect x="150" y="42" width="196" height="268" rx="8" fill="#fff"/><rect x="150" y="42" width="196" height="160" rx="8" fill="#0b835e"/><circle cx="248" cy="122" r="58" fill="#c3d3a4"/><svg x="206" y="80" width="84" height="84" viewBox="0 0 256 256" fill="#06382b"><use href="#i-megaphone"/></svg><rect x="170" y="222" width="150" height="15" rx="7.5" fill="#06382b"/><rect x="170" y="248" width="120" height="10" rx="5.0" fill="#c3d3a4"/><rect x="170" y="267" width="136" height="10" rx="5.0" fill="#c3d3a4"/><rect x="170" y="286" width="62" height="13" rx="6.500" fill="#d98d76"/><circle cx="248" cy="52" r="6" fill="#d98d76"/></g><svg x="25" y="275" width="200" height="310" overflow="visible" style="--h:#d98d76;--b:#06382b"><use href="#tokoh"/></svg><path fill="none" stroke="#06382b" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" d="M196 462L246 420 238 318"/><circle cx="237" cy="306" r="15" fill="#e9b792"/></svg><img src="foto/karya-1.jpg" alt="Poster kegiatan IMM Rosyad Sholeh" onerror="this.remove()"></div>
-        <h3>Publikasi kegiatan organisasi</h3><p class="untuk">IMM Rosyad Sholeh</p>
-        <p>Poster acara, feed, dan story Instagram dengan hierarki visual yang jelas untuk mengajak lebih banyak mahasiswa ikut serta.</p>
+        <div class="bingkai r45"><svg class="kartun" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="#c3d3a4"/><circle cx="215" cy="215" r="180" fill="#d3e0ba"/><use href="#kelopak" transform="translate(52 70) rotate(20) scale(0.5)" fill="#0b835e"/><use href="#kelopak" transform="translate(362 410) rotate(10) scale(0.55)" fill="#0b835e"/><use href="#kelopak" transform="translate(48 235) rotate(40) scale(0.3)" fill="#d98d76"/><g transform="rotate(5 245 180)"><rect x="150" y="42" width="196" height="268" rx="8" fill="#fff"/><rect x="150" y="42" width="196" height="160" rx="8" fill="#0b835e"/><circle cx="248" cy="122" r="58" fill="#c3d3a4"/><svg x="206" y="80" width="84" height="84" viewBox="0 0 256 256" fill="#06382b"><use href="#i-megaphone"/></svg><rect x="170" y="222" width="150" height="15" rx="7.5" fill="#06382b"/><rect x="170" y="248" width="120" height="10" rx="5.0" fill="#c3d3a4"/><rect x="170" y="267" width="136" height="10" rx="5.0" fill="#c3d3a4"/><rect x="170" y="286" width="62" height="13" rx="6.500" fill="#d98d76"/><circle cx="248" cy="52" r="6" fill="#d98d76"/></g><svg x="25" y="275" width="200" height="310" overflow="visible" style="--h:#d98d76;--b:#06382b"><use href="#tokoh"/></svg><path fill="none" stroke="#06382b" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" d="M196 462L246 420 238 318"/><circle cx="237" cy="306" r="15" fill="#e9b792"/></svg><img src="foto/karya-1.jpg" alt="Poster kegiatan IMM Rosyad Sholeh" data-en-label="Event poster for IMM Rosyad Sholeh" onerror="this.remove()"></div>
+        <h3 data-en="Event publicity for organizations">Publikasi kegiatan organisasi</h3><p class="untuk">IMM Rosyad Sholeh</p>
+        <p data-en="Event posters, Instagram feed posts, and stories with a clear visual hierarchy to encourage more students to join.">Poster acara, feed, dan story Instagram dengan hierarki visual yang jelas untuk mengajak lebih banyak mahasiswa ikut serta.</p>
       </article>
       <article>
-        <div class="bingkai r21"><svg class="kartun" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="400" fill="#0b835e"/><circle cx="545" cy="190" r="250" fill="#0a7553"/><use href="#kelopak" transform="translate(60 60) rotate(15) scale(0.45)" fill="#c3d3a4"/><use href="#kelopak" transform="translate(300 60) rotate(30) scale(0.3)" fill="#d98d76"/><use href="#kelopak" transform="translate(752 352) rotate(20) scale(0.5)" fill="#c3d3a4"/><g transform="rotate(8 687 183)"><rect x="612" y="88" width="150" height="190" rx="14" fill="#d98d76"/><svg x="647" y="108" width="80" height="80" viewBox="0 0 256 256" fill="#06382b"><use href="#i-seal-check"/></svg><rect x="634" y="206" width="106" height="12" rx="6.0" fill="#06382b"/><rect x="634" y="228" width="88" height="9" rx="4.5" fill="#f0c3b3"/><rect x="634" y="245" width="98" height="9" rx="4.5" fill="#f0c3b3"/></g><g transform="rotate(2 537 167)"><rect x="462" y="72" width="150" height="190" rx="14" fill="#c3d3a4"/><svg x="497" y="92" width="80" height="80" viewBox="0 0 256 256" fill="#06382b"><use href="#i-strategy"/></svg><rect x="484" y="190" width="106" height="12" rx="6.0" fill="#06382b"/><rect x="484" y="212" width="88" height="9" rx="4.5" fill="#e2ebcf"/><rect x="484" y="229" width="98" height="9" rx="4.5" fill="#e2ebcf"/></g><g transform="rotate(-5 387 179)"><rect x="312" y="84" width="150" height="190" rx="14" fill="#fff"/><svg x="347" y="104" width="80" height="80" viewBox="0 0 256 256" fill="#0b835e"><use href="#i-lightbulb"/></svg><rect x="334" y="202" width="106" height="12" rx="6.0" fill="#0b835e"/><rect x="334" y="224" width="88" height="9" rx="4.5" fill="#c3d3a4"/><rect x="334" y="241" width="98" height="9" rx="4.5" fill="#c3d3a4"/></g><circle cx="505" cy="330" r="7" fill="#fff" opacity="1"/><circle cx="529" cy="330" r="5" fill="#c3d3a4" opacity="0.6"/><circle cx="553" cy="330" r="5" fill="#c3d3a4" opacity="0.6"/><circle cx="577" cy="330" r="5" fill="#c3d3a4" opacity="0.6"/><circle cx="601" cy="330" r="5" fill="#c3d3a4" opacity="0.6"/><svg x="60" y="92" width="210" height="326" overflow="visible" style="--h:#c3d3a4;--b:#06382b"><use href="#tokoh"/></svg><path fill="none" stroke="#06382b" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" d="M238 300L300 330 330 262"/><circle cx="331" cy="250" r="15" fill="#e9b792"/></svg><img src="foto/karya-2.jpg" alt="Carousel Instagram edukasi" onerror="this.remove()"></div>
-        <h3>Carousel edukasi</h3><p class="untuk">Proyek pribadi dan organisasi</p>
-        <p>Topik manajemen, tips mahasiswa, dan informasi organisasi yang diringkas dalam 5 sampai 7 slide agar mudah dibagikan.</p>
+        <div class="bingkai r21"><svg class="kartun" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="400" fill="#0b835e"/><circle cx="545" cy="190" r="250" fill="#0a7553"/><use href="#kelopak" transform="translate(60 60) rotate(15) scale(0.45)" fill="#c3d3a4"/><use href="#kelopak" transform="translate(300 60) rotate(30) scale(0.3)" fill="#d98d76"/><use href="#kelopak" transform="translate(752 352) rotate(20) scale(0.5)" fill="#c3d3a4"/><g transform="rotate(8 687 183)"><rect x="612" y="88" width="150" height="190" rx="14" fill="#d98d76"/><svg x="647" y="108" width="80" height="80" viewBox="0 0 256 256" fill="#06382b"><use href="#i-seal-check"/></svg><rect x="634" y="206" width="106" height="12" rx="6.0" fill="#06382b"/><rect x="634" y="228" width="88" height="9" rx="4.5" fill="#f0c3b3"/><rect x="634" y="245" width="98" height="9" rx="4.5" fill="#f0c3b3"/></g><g transform="rotate(2 537 167)"><rect x="462" y="72" width="150" height="190" rx="14" fill="#c3d3a4"/><svg x="497" y="92" width="80" height="80" viewBox="0 0 256 256" fill="#06382b"><use href="#i-strategy"/></svg><rect x="484" y="190" width="106" height="12" rx="6.0" fill="#06382b"/><rect x="484" y="212" width="88" height="9" rx="4.5" fill="#e2ebcf"/><rect x="484" y="229" width="98" height="9" rx="4.5" fill="#e2ebcf"/></g><g transform="rotate(-5 387 179)"><rect x="312" y="84" width="150" height="190" rx="14" fill="#fff"/><svg x="347" y="104" width="80" height="80" viewBox="0 0 256 256" fill="#0b835e"><use href="#i-lightbulb"/></svg><rect x="334" y="202" width="106" height="12" rx="6.0" fill="#0b835e"/><rect x="334" y="224" width="88" height="9" rx="4.5" fill="#c3d3a4"/><rect x="334" y="241" width="98" height="9" rx="4.5" fill="#c3d3a4"/></g><circle cx="505" cy="330" r="7" fill="#fff" opacity="1"/><circle cx="529" cy="330" r="5" fill="#c3d3a4" opacity="0.6"/><circle cx="553" cy="330" r="5" fill="#c3d3a4" opacity="0.6"/><circle cx="577" cy="330" r="5" fill="#c3d3a4" opacity="0.6"/><circle cx="601" cy="330" r="5" fill="#c3d3a4" opacity="0.6"/><svg x="60" y="92" width="210" height="326" overflow="visible" style="--h:#c3d3a4;--b:#06382b"><use href="#tokoh"/></svg><path fill="none" stroke="#06382b" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" d="M238 300L300 330 330 262"/><circle cx="331" cy="250" r="15" fill="#e9b792"/></svg><img src="foto/karya-2.jpg" alt="Carousel Instagram edukasi" data-en-label="Educational Instagram carousel" onerror="this.remove()"></div>
+        <h3 data-en="Educational carousels">Carousel edukasi</h3><p class="untuk" data-en="Personal and organization projects">Proyek pribadi dan organisasi</p>
+        <p data-en="Management topics, student tips, and organization news condensed into 5 to 7 slides that are easy to share.">Topik manajemen, tips mahasiswa, dan informasi organisasi yang diringkas dalam 5 sampai 7 slide agar mudah dibagikan.</p>
       </article>
       <article>
-        <div class="bingkai r169"><svg class="kartun" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="360" fill="#06382b"/><path d="M0 318H640V360H0Z" fill="#0a4838"/><path stroke="#c3d3a4" stroke-width="8" stroke-linecap="round" d="M340 250L312 335M500 250L528 335"/><rect x="226" y="34" width="384" height="226" rx="12" fill="#e6f2e4"/><rect x="210" y="24" width="416" height="16" rx="8" fill="#c3d3a4"/><rect x="256" y="66" width="150" height="15" rx="7.5" fill="#06382b"/><rect x="256" y="92" width="104" height="10" rx="5.0" fill="#c3d3a4"/><rect x="262" y="188" width="30" height="44" rx="5" fill="#c3d3a4"/><rect x="308" y="162" width="30" height="70" rx="5" fill="#0b835e"/><rect x="354" y="174" width="30" height="58" rx="5" fill="#c3d3a4"/><rect x="400" y="128" width="30" height="104" rx="5" fill="#d98d76"/><circle cx="528" cy="160" r="52" fill="#c3d3a4"/><path d="M528 160V108A52 52 0 0 1 573 186Z" fill="#0b835e"/><path d="M528 160L573 186A52 52 0 0 1 528 212Z" fill="#d98d76"/><use href="#kelopak" transform="translate(40 50) rotate(20) scale(0.4)" fill="#0b835e"/><svg x="26" y="76" width="184" height="285" overflow="visible" style="--h:#d98d76;--b:#0b835e"><use href="#tokoh"/></svg><path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M222 196L292 128"/><path fill="none" stroke="#0b835e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" d="M182 262L226 262 224 206"/><circle cx="224" cy="196" r="13" fill="#e9b792"/></svg><img src="foto/karya-3.jpg" alt="Slide presentasi akademik" onerror="this.remove()"></div>
-        <h3>Presentasi dan proposal program kerja</h3><p class="untuk">Kuliah Manajemen dan kegiatan fakultas</p>
-        <p>Slide yang rapi dan visual supaya materi lebih mudah dipahami audiens.</p>
+        <div class="bingkai r169"><svg class="kartun" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="360" fill="#06382b"/><path d="M0 318H640V360H0Z" fill="#0a4838"/><path stroke="#c3d3a4" stroke-width="8" stroke-linecap="round" d="M340 250L312 335M500 250L528 335"/><rect x="226" y="34" width="384" height="226" rx="12" fill="#e6f2e4"/><rect x="210" y="24" width="416" height="16" rx="8" fill="#c3d3a4"/><rect x="256" y="66" width="150" height="15" rx="7.5" fill="#06382b"/><rect x="256" y="92" width="104" height="10" rx="5.0" fill="#c3d3a4"/><rect x="262" y="188" width="30" height="44" rx="5" fill="#c3d3a4"/><rect x="308" y="162" width="30" height="70" rx="5" fill="#0b835e"/><rect x="354" y="174" width="30" height="58" rx="5" fill="#c3d3a4"/><rect x="400" y="128" width="30" height="104" rx="5" fill="#d98d76"/><circle cx="528" cy="160" r="52" fill="#c3d3a4"/><path d="M528 160V108A52 52 0 0 1 573 186Z" fill="#0b835e"/><path d="M528 160L573 186A52 52 0 0 1 528 212Z" fill="#d98d76"/><use href="#kelopak" transform="translate(40 50) rotate(20) scale(0.4)" fill="#0b835e"/><svg x="26" y="76" width="184" height="285" overflow="visible" style="--h:#d98d76;--b:#0b835e"><use href="#tokoh"/></svg><path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M222 196L292 128"/><path fill="none" stroke="#0b835e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" d="M182 262L226 262 224 206"/><circle cx="224" cy="196" r="13" fill="#e9b792"/></svg><img src="foto/karya-3.jpg" alt="Slide presentasi akademik" data-en-label="Academic presentation slides" onerror="this.remove()"></div>
+        <h3 data-en="Presentations and program proposals">Presentasi dan proposal program kerja</h3><p class="untuk" data-en="Management coursework and faculty activities">Kuliah Manajemen dan kegiatan fakultas</p>
+        <p data-en="Clean, visual slides that make the material easier for the audience to follow.">Slide yang rapi dan visual supaya materi lebih mudah dipahami audiens.</p>
       </article>
       <article>
-        <div class="bingkai r43"><svg class="kartun" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#d98d76"/><path fill="none" stroke="#06382b" stroke-width="3" d="M-5 18Q200 58 405 18"/><path d="M8 22l36 4 -18 38Z" fill="#0b835e"/><path d="M57 31l36 3 -18 38Z" fill="#e6f2e4"/><path d="M106 36l36 1 -18 38Z" fill="#06382b"/><path d="M155 38l36 0 -18 38Z" fill="#c3d3a4"/><path d="M204 38l36 0 -18 38Z" fill="#0b835e"/><path d="M253 36l36 -1 -18 38Z" fill="#e6f2e4"/><path d="M302 31l36 -3 -18 38Z" fill="#06382b"/><path d="M351 22l36 -4 -18 38Z" fill="#c3d3a4"/><g transform="rotate(-6 125 180)"><rect x="24" y="108" width="206" height="146" rx="8" fill="#fff"/><rect x="34" y="118" width="186" height="126" rx="4" fill="none" stroke="#0b835e" stroke-width="4"/><rect x="77" y="138" width="100" height="13" rx="6.5" fill="#06382b"/><rect x="62" y="164" width="130" height="9" rx="4.5" fill="#c3d3a4"/><rect x="74" y="181" width="106" height="9" rx="4.5" fill="#c3d3a4"/><rect x="56" y="218" width="58" height="5" rx="2.5" fill="#06382b"/><path fill="#06382b" d="M172 214l-8 40 16-9 16 9-8-40Z"/><circle cx="180" cy="210" r="18" fill="#0b835e"/><use href="#kelopak" transform="translate(180 210) rotate(0) scale(0.26)" fill="#fff"/></g><defs><clipPath id="bulat"><circle cx="300" cy="186" r="70"/></clipPath></defs><circle cx="300" cy="186" r="84" fill="#06382b"/><circle cx="300" cy="186" r="70" fill="#e6f2e4"/><g clip-path="url(#bulat)"><svg x="212" y="118" width="176" height="273" overflow="visible" style="--h:#0b835e;--b:#c3d3a4"><use href="#tokoh"/></svg></g><rect x="238" y="244" width="124" height="30" rx="15" fill="#0b835e"/><rect x="262" y="254" width="76" height="10" rx="5.0" fill="#fff"/><use href="#kelopak" transform="translate(362 122) rotate(20) scale(0.36)" fill="#c3d3a4"/></svg><img src="foto/karya-4.jpg" alt="Sertifikat, twibbon, dan banner acara" onerror="this.remove()"></div>
-        <h3>Sertifikat, twibbon, dan banner</h3><p class="untuk">IMM Rosyad Sholeh, HIMA, dan BEM FEISHUM</p>
-        <p>Satu tema visual yang seragam dari sebelum hingga sesudah acara.</p>
+        <div class="bingkai r43"><svg class="kartun" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#d98d76"/><path fill="none" stroke="#06382b" stroke-width="3" d="M-5 18Q200 58 405 18"/><path d="M8 22l36 4 -18 38Z" fill="#0b835e"/><path d="M57 31l36 3 -18 38Z" fill="#e6f2e4"/><path d="M106 36l36 1 -18 38Z" fill="#06382b"/><path d="M155 38l36 0 -18 38Z" fill="#c3d3a4"/><path d="M204 38l36 0 -18 38Z" fill="#0b835e"/><path d="M253 36l36 -1 -18 38Z" fill="#e6f2e4"/><path d="M302 31l36 -3 -18 38Z" fill="#06382b"/><path d="M351 22l36 -4 -18 38Z" fill="#c3d3a4"/><g transform="rotate(-6 125 180)"><rect x="24" y="108" width="206" height="146" rx="8" fill="#fff"/><rect x="34" y="118" width="186" height="126" rx="4" fill="none" stroke="#0b835e" stroke-width="4"/><rect x="77" y="138" width="100" height="13" rx="6.5" fill="#06382b"/><rect x="62" y="164" width="130" height="9" rx="4.5" fill="#c3d3a4"/><rect x="74" y="181" width="106" height="9" rx="4.5" fill="#c3d3a4"/><rect x="56" y="218" width="58" height="5" rx="2.5" fill="#06382b"/><path fill="#06382b" d="M172 214l-8 40 16-9 16 9-8-40Z"/><circle cx="180" cy="210" r="18" fill="#0b835e"/><use href="#kelopak" transform="translate(180 210) rotate(0) scale(0.26)" fill="#fff"/></g><defs><clipPath id="bulat"><circle cx="300" cy="186" r="70"/></clipPath></defs><circle cx="300" cy="186" r="84" fill="#06382b"/><circle cx="300" cy="186" r="70" fill="#e6f2e4"/><g clip-path="url(#bulat)"><svg x="212" y="118" width="176" height="273" overflow="visible" style="--h:#0b835e;--b:#c3d3a4"><use href="#tokoh"/></svg></g><rect x="238" y="244" width="124" height="30" rx="15" fill="#0b835e"/><rect x="262" y="254" width="76" height="10" rx="5.0" fill="#fff"/><use href="#kelopak" transform="translate(362 122) rotate(20) scale(0.36)" fill="#c3d3a4"/></svg><img src="foto/karya-4.jpg" alt="Sertifikat, twibbon, dan banner acara" data-en-label="Event certificate, twibbon, and banner" onerror="this.remove()"></div>
+        <h3 data-en="Certificates, twibbons, and banners">Sertifikat, twibbon, dan banner</h3><p class="untuk" data-en="IMM Rosyad Sholeh, HIMA, and BEM FEISHUM">IMM Rosyad Sholeh, HIMA, dan BEM FEISHUM</p>
+        <p data-en="One consistent visual theme from before the event to after it.">Satu tema visual yang seragam dari sebelum hingga sesudah acara.</p>
       </article>
     </div>
   </section>
@@ -367,23 +372,23 @@ footer p{position:relative;background:var(--pinus);max-width:none;text-align:cen
 
 <section class="keahlian berdaun">
   <svg class="daun" style="--l:560px;right:-160px;top:-240px;rotate:205deg" aria-hidden="true"><use href="#daun"/></svg>
-  <h2>Keahlian</h2>
+  <h2 data-en="Skills">Keahlian</h2>
   <div class="kelompok">
-    <div><span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-palette"/></svg></span><h3>Desain di Canva</h3><p>Poster, feed Instagram, carousel edukasi, story, banner, sertifikat, twibbon, dan slide presentasi.</p></div>
-    <div><span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-share-network"/></svg></span><h3>Media dan komunikasi</h3><p>Perencanaan konten, pengelolaan akun media sosial, penulisan caption dan copywriting dasar, serta konsistensi branding.</p></div>
-    <div><span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-strategy"/></svg></span><h3>Manajemen</h3><p>Kepemimpinan tim, manajemen waktu, kerja sama lintas divisi, komunikasi publik, dan pengambilan keputusan.</p></div>
-    <div><span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-laptop"/></svg></span><h3>Perangkat lain</h3><p>Microsoft Word, PowerPoint, dan Excel dasar. Google Docs, Slides, dan Drive.</p></div>
+    <div><span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-palette"/></svg></span><h3 data-en="Design in Canva">Desain di Canva</h3><p data-en="Posters, Instagram feed posts, educational carousels, stories, banners, certificates, twibbons, and presentation slides.">Poster, feed Instagram, carousel edukasi, story, banner, sertifikat, twibbon, dan slide presentasi.</p></div>
+    <div><span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-share-network"/></svg></span><h3 data-en="Media and communication">Media dan komunikasi</h3><p data-en="Content planning, social media account management, caption writing and basic copywriting, and brand consistency.">Perencanaan konten, pengelolaan akun media sosial, penulisan caption dan copywriting dasar, serta konsistensi branding.</p></div>
+    <div><span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-strategy"/></svg></span><h3 data-en="Management">Manajemen</h3><p data-en="Team leadership, time management, cross-division teamwork, public communication, and decision-making.">Kepemimpinan tim, manajemen waktu, kerja sama lintas divisi, komunikasi publik, dan pengambilan keputusan.</p></div>
+    <div><span class="lencana"><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-laptop"/></svg></span><h3 data-en="Other tools">Perangkat lain</h3><p data-en="Microsoft Word, PowerPoint, and basic Excel. Google Docs, Slides, and Drive.">Microsoft Word, PowerPoint, dan Excel dasar. Google Docs, Slides, dan Drive.</p></div>
   </div>
 </section>
 
 <section class="cara berdaun">
   <svg class="daun" style="--l:560px;right:-150px;bottom:-260px;rotate:-24deg" aria-hidden="true"><use href="#daun"/></svg>
-  <h2>Cara saya bekerja</h2>
+  <h2 data-en="How I work">Cara saya bekerja</h2>
   <ol>
-    <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-magnifying-glass"/></svg><h3>Memahami brief</h3><p>Mengenali pesan utama, target audiens, dan format media.</p></li>
-    <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-lightbulb"/></svg><h3>Mencari referensi</h3><p>Menentukan warna, tipografi, dan tata letak yang sesuai karakter acara.</p></li>
-    <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-pen-nib"/></svg><h3>Mendesain</h3><p>Menyusun elemen visual di Canva dengan fokus pada keterbacaan.</p></li>
-    <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-seal-check"/></svg><h3>Merevisi</h3><p>Menyesuaikan masukan tim hingga siap dipublikasikan.</p></li>
+    <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-magnifying-glass"/></svg><h3 data-en="Understand the brief">Memahami brief</h3><p data-en="Identify the key message, target audience, and media format.">Mengenali pesan utama, target audiens, dan format media.</p></li>
+    <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-lightbulb"/></svg><h3 data-en="Find references">Mencari referensi</h3><p data-en="Choose colors, typography, and a layout that suit the event.">Menentukan warna, tipografi, dan tata letak yang sesuai karakter acara.</p></li>
+    <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-pen-nib"/></svg><h3 data-en="Design">Mendesain</h3><p data-en="Arrange the visual elements in Canva with a focus on readability.">Menyusun elemen visual di Canva dengan fokus pada keterbacaan.</p></li>
+    <li><svg class="ikon" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-seal-check"/></svg><h3 data-en="Revise">Merevisi</h3><p data-en="Apply the team's feedback until it is ready to publish.">Menyesuaikan masukan tim hingga siap dipublikasikan.</p></li>
   </ol>
 </section>
 
@@ -391,8 +396,8 @@ footer p{position:relative;background:var(--pinus);max-width:none;text-align:cen
   <svg class="daun" style="--l:520px;right:-150px;top:-250px;rotate:205deg" aria-hidden="true"><use href="#daun"/></svg>
   <svg class="daun" style="left:-240px;top:-220px;rotate:120deg" aria-hidden="true"><use href="#daun"/></svg>
   <div>
-    <h2>Mari mengobrol</h2>
-    <p>Saya terbuka untuk magang, proyek desain lepas, serta kolaborasi media dan komunikasi.</p>
+    <h2 data-en="Let's talk">Mari mengobrol</h2>
+    <p data-en="I'm open to internships, freelance design projects, and media and communication collaborations.">Saya terbuka untuk magang, proyek desain lepas, serta kolaborasi media dan komunikasi.</p>
   </div>
   <dl id="daftar-kontak"></dl>
 </section>
@@ -425,6 +430,47 @@ for (const [ikon, nama, nilai, tautan] of baris) {
 }
 
 const $ = s => document.querySelector(s);
+
+/* ===== DUA BAHASA =====
+   Teks Indonesia ada di dalam tag, teks Inggris ada di atribut data-en pada tag yang sama. */
+const META = {
+  id: [document.title, $('meta[name="description"]').content],
+  en: ["Nuryati, visual design and media communication", "Portfolio of Nuryati, a Management undergraduate at UNISA Yogyakarta: visual design, media communication, and management."]
+};
+const teks = [...document.querySelectorAll("[data-en]")].map(el => [el, el.textContent, el.dataset.en]);
+const label = [...document.querySelectorAll("[data-en-label]")].map(el => {
+  const atr = el.tagName === "IMG" ? "alt" : "aria-label";
+  return [el, atr, el.getAttribute(atr), el.dataset.enLabel];
+});
+const tombolBahasa = $(".bahasa");
+let bahasa = "id";
+function pakaiBahasa(b) {
+  bahasa = b;
+  const en = b === "en";
+  document.documentElement.lang = b;
+  document.title = META[b][0];
+  $('meta[name="description"]').content = META[b][1];
+  for (const [el, id, ing] of teks) el.textContent = en ? ing : id;
+  for (const [el, atr, id, ing] of label) el.setAttribute(atr, en ? ing : id);
+  document.querySelectorAll(".pintu h2 span").forEach((el, n) => el.textContent = (en ? "Works" : "Karya")[n]);
+  tombolBahasa.textContent = en ? "ID" : "EN";
+  tombolBahasa.lang = en ? "id" : "en";
+  tombolBahasa.setAttribute("aria-label", en ? "Ganti ke bahasa Indonesia" : "Switch to English");
+}
+function bahasaAwal() {
+  const url = new URLSearchParams(location.search).get("lang");
+  if (url === "en" || url === "id") return url;
+  try { return localStorage.getItem("bahasa") === "en" ? "en" : "id"; } catch { return "id"; }
+}
+tombolBahasa.addEventListener("click", () => {
+  pakaiBahasa(bahasa === "id" ? "en" : "id");
+  try { localStorage.setItem("bahasa", bahasa); } catch {}
+  const u = new URL(location.href);
+  if (u.searchParams.has("lang")) { u.searchParams.set("lang", bahasa); history.replaceState(null, "", u); }
+  perbarui();
+});
+if (bahasaAwal() === "en") pakaiBahasa("en");
+
 const tenang = matchMedia("(prefers-reduced-motion: reduce)");
 const pintu = $(".pintu"), lapis = [...document.querySelectorAll(".lapis")], huruf = [...document.querySelectorAll(".pintu h2 span")];
 const serpih = [...document.querySelectorAll(".serpih")].map(el => [el, ...el.dataset.p.split(" ").map(Number)]);
