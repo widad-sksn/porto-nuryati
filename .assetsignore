@@ -1,0 +1,4 @@
+# Hanya index.html dan folder foto yang diunggah ke Cloudflare
+/*
+!/index.html
+!/foto

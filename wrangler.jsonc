@@ -1,0 +1,8 @@
+{
+  // Website statis: Cloudflare hanya menyajikan index.html dan folder foto.
+  "name": "porto-nuryati",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./"
+  }
+}
